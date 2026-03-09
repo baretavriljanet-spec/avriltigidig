@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SDIHS | Avril's Page - Extreme Edition</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="baret.jpg" type="image/x-icon">
+
+<style>
+:root {
+    /* ENHANCED VIBRANT PALETTE */
+    --primary: #8b5cf6; 
+    --secondary: #ec4899; 
+    --accent: #3b82f6;
+    --bg: #0f172a; 
+    --card-bg: rgba(255, 255, 255, 0.95); 
+    --text: #1e1b4b; 
+    --success: #10b981; 
+    --danger: #f43f5e;
+    --glass: rgba(255, 255, 255, 0.7);
+}
+
+/* ANIMATIONS */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+    0% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-15px) rotate(2deg); }
+    100% { transform: translateY(0px) rotate(0deg); }
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+* { box-sizing: border-box; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+
+body {
+    font-family: 'Poppins', sans-serif; margin: 0;
+    background: linear-gradient(-45deg, #f3e8ff, #e0e7ff, #fae8ff, #dcfce7);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    color: var(--text); min-height: 100vh; overflow-x: hidden;
+}
+
+header {
+    background: rgba(255, 255, 255, 0.3); backdrop-filter: blur(20px);
+    padding: 40px; text-align: center; border-bottom: 3px solid var(--primary);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+ul.nav {
+    display: flex; justify-content: center; list-style: none;
+    margin: 0; padding: 15px; background: var(--glass);
+    backdrop-filter: blur(15px);
+    position: sticky; top: 0; z-index: 1000; 
+    border-bottom: 1px solid rgba(139, 92, 246, 0.3);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+}
+
+ul.nav li { position: relative; margin: 0 8px; }
+ul.nav li a { 
+    display: block; padding: 12px 24px; color: var(--text); 
+    text-decoration: none; font-weight: 600; cursor: pointer; border-radius: 15px; 
+}
+ul.nav li a:hover { 
+    background: linear-gradient(135deg, var(--primary), var(--accent)); 
+    color: white; transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(139, 92, 246, 0.4);
+}
+
+.dropdown-box, .about-box {
+    display: none; position: absolute; top: 110%; left: 0;
+    width: 280px; background: white; border: none;
+    border-radius: 18px; overflow: hidden; 
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    animation: fadeIn 0.3s ease-out;
+}
+.dropdown-box a, .about-box a { 
+    display: block; padding: 15px; border-bottom: 1px solid #f3e8ff; 
+    font-size: 14px; color: var(--text); text-decoration: none; cursor: pointer; 
+}
+.dropdown-box a:hover, .about-box a:hover { 
+    background: linear-gradient(to right, var(--primary), var(--secondary)); 
+    padding-left: 30px; color: white; 
+}
+
+.container { display: flex; max-width: 1400px; margin: 40px auto; gap: 30px; padding: 0 25px; }
+
+.sidebar {
+    width: 350px; background: var(--card-bg); backdrop-filter: blur(15px);
+    border-radius: 30px; padding: 25px; 
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    height: fit-content; position: sticky; top: 100px;
+    box-shadow: 20px 20px 60px rgba(0,0,0,0.05);
+}
+.sidebar ul { list-style: none; padding: 0; }
+.sidebar li a {
+    display: block; padding: 18px; margin-bottom: 12px;
+    background: white; border-radius: 15px;
+    color: var(--primary); text-decoration: none; cursor: pointer; font-weight: 700;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+}
+.sidebar li a:hover { 
+    background: var(--primary); color: white; transform: scale(1.05) translateX(10px); 
+    box-shadow: 0 10px 20px rgba(139, 92, 246, 0.3);
+}
+
+article {
+    flex: 1; background: var(--card-bg); backdrop-filter: blur(15px);
+    padding: 50px; border-radius: 35px; 
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    min-height: 800px; box-shadow: 20px 20px 60px rgba(0,0,0,0.05);
+    animation: fadeIn 0.8s ease-out;
+}
+
+.link-btn {
+    display: inline-block; background: linear-gradient(45deg, var(--primary), var(--accent));
+    color: white; padding: 15px 30px; border-radius: 15px; text-decoration: none;
+    font-weight: bold; margin: 12px 5px; border: none; cursor: pointer; text-align: center; 
+    width: 100%; max-width: 320px; box-shadow: 0 5px 15px rgba(59, 130, 246, 0.3);
+}
+.link-btn:hover { 
+    transform: scale(1.08) rotate(1deg); 
+    background: linear-gradient(45deg, var(--secondary), var(--primary));
+    box-shadow: 0 15px 25px rgba(236, 72, 153, 0.4); 
+}/* GAME STYLES ENHANCED */
+.game-screen { 
+    background: #ffffff; border: 4px solid #e0e7ff; border-radius: 25px; 
+    padding: 35px; text-align: center; box-shadow: inset 0 0 20px rgba(0,0,0,0.02);
+}
+.memory-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; max-width: 600px; margin: 0 auto; }
+.mem-card { 
+    height: 100px; background: linear-gradient(135deg, var(--primary), var(--accent)); 
+    border-radius: 12px; display: flex; align-items: center; justify-content: center; 
+    cursor: pointer; font-weight: bold; color: white; border: 3px solid rgba(255,255,255,0.3);
+}
+.mem-card:hover { transform: rotateY(10deg) scale(1.05); filter: brightness(1.1); }
+
+.code-display { 
+    background: #1e293b; padding: 25px; border-radius: 15px; 
+    font-family: 'Fira Code', monospace; color: #f8fafc; 
+    text-align: left; margin: 20px 0; border-left: 6px solid var(--secondary);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.q-box { 
+    background: white; padding: 25px; border-radius: 20px; 
+    margin-bottom: 25px; border: 2px solid #f3e8ff; 
+    transition: 0.3s;
+}
+.q-box:hover { border-color: var(--secondary); transform: translateX(5px); }
+
+footer { 
+    background: var(--glass); backdrop-filter: blur(10px);
+    padding: 60px; text-align: center; border-top: 2px solid var(--primary); 
+    margin-top: 80px;
+}
+
+iframe { 
+    width: 100%; height: 750px; border: 8px solid white; 
+    border-radius: 25px; box-shadow: 0 20px 50px rgba(0,0,0,0.1); 
+}
+
+/* CUSTOM SCROLLBAR */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: #f1f1f1; }
+::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 10px; }
+
+.profile-img {
+    width: 280px; border-radius: 50%; border: 8px solid white; 
+    margin-top: 30px; box-shadow: 0 15px 40px rgba(139, 92, 246, 0.4);
+    animation: float 5s ease-in-out infinite;
+}
+</style>
+</head>
+
+<body onclick="hideAllDropdowns()">
+
+<header>
+    <h2 style="color: var(--primary); font-size: 2.5rem; margin: 0; letter-spacing: 2px;">SDIHS</h2>
+    <h3 style="color: var(--secondary); font-weight: 300;">Santo Domingo Integrated High School</h3>
+</header>
+
+<ul class="nav" onclick="event.stopPropagation()">
+    <li><a onclick="loadPage('home')">🏠 Home</a></li>
+    <li>
+        <a onclick="toggleDropdown('activitiesMenu')">🎮 Digital Games</a>
+        <div id="activitiesMenu" class="dropdown-box">
+            <a onclick="initMemoryGame()">Tag Memory Match</a>
+            <a onclick="initStrikeGame()">Syntax Strike</a>
+            <a onclick="initScrambleGame()">ICT Word Scramble</a>
+        </div>
+    </li>
+    <li>
+        <a onclick="toggleDropdown('assessmentMenu')">📝 Assessment</a><div id="assessmentMenu" class="dropdown-box">
+            <a onclick="loadAssessment('ass1')">Assessment 1 (Structure)</a>
+            <a onclick="loadAssessment('ass2')">Assessment 2 (Tables)</a>
+            <a onclick="loadAssessment('ass3')">Assessment 3 (Advanced)</a>
+            <a onclick="loadAssessment('ass4')">Assessment 4 (Logic)</a>
+        </div>
+    </li>
+    <li><a onclick="loadPage('q1')">1️⃣ First Quarter</a></li>
+    <li><a onclick="loadPage('q2')">2️⃣ Second Quarter</a></li>
+    <li>
+        <a onclick="toggleDropdown('aboutMenu')">✨ About Us</a>
+        <div id="aboutMenu" class="about-box">
+            <a onclick="loadAbout('Buaga, Arn Jerold','https://www.facebook.com/share/1855DBW6dJ/')">Buaga, Arn Jerold</a>
+            <a onclick="loadAbout('Nino, Zion Warwick','https://www.facebook.com/share/1AWsvtiCMv/')">Nino, Zion Warwick</a>
+            <a onclick="loadAbout('Riosa, John Andrei','https://www.facebook.com/share/14WpVB1zFpv/')">Riosa, John Andrei</a>
+            <a onclick="loadAbout('Baret, Avril Jane','https://www.facebook.com/avril.jane.baret.2024')">Baret, Avril Jane</a>
+            <a onclick="loadAbout('Fabro, Sophia Mariel','https://www.facebook.com/share/181NiY3wxi/')">Fabro, Sophia Mariel</a>
+        </div>
+    </li>
+</ul>
+
+<div class="container">
+    <nav class="sidebar">
+        <ul>
+            <li><a onclick="loadSidebar('content')">📖 Full Content</a></li>
+            <li><a onclick="loadSidebar('objectives')">🎯 Objectives</a></li>
+            <li><a onclick="loadSidebar('legal')">⚖️ Legal Basis</a></li>
+            <li><a onclick="loadSidebar('references')">📚 References</a></li>
+        </ul>
+    </nav>
+
+    <article id="content">
+        <div style="text-align: center;">
+            <h1 style="font-size: 4rem; background: linear-gradient(to right, var(--primary), var(--secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 800;">Welcome to SDIHS Portal</h1>
+            <p style="font-size: 1.3rem; color: #64748b;">Batang Santo likas na mabait, matalino, at aktibo! School for talented students.</p>
+            <img src="icta.jpg" class="profile-img">
+        </div>
+    </article>
+</div>
+
+<footer>
+    <p style="font-weight: 800; font-size: 1.2rem;">© Fourth Year Students Batch 2025 - 2026</p>
+    <p style="letter-spacing: 5px; color: var(--primary);">INNOVATION • EXCELLENCE • CHARACTER</p>
+</footer>
+
+<script>
+function hideAllDropdowns() { document.querySelectorAll('.dropdown-box, .about-box').forEach(box => box.style.display = 'none'); }
+function toggleDropdown(id) { event.stopPropagation(); hideAllDropdowns(); document.getElementById(id).style.display = 'block'; }// ==========================================
+// SIDEBAR CONTENT (FULL VERSION)
+// ==========================================
+function loadSidebar(item) {
+    const c = document.getElementById("content");
+    if (item === "content") {
+        c.innerHTML = `<h1>COURSE CONTENT & HTML REVIEWER</h1><hr>
+        <h3>MODULE 1: HTML FUNDAMENTALS</h3>
+        <p><b>What is HTML?</b> - HyperText Markup Language is the standard markup language for documents designed to be displayed in a web browser. It can be assisted by technologies such as Cascading Style Sheets (CSS) and scripting languages such as JavaScript.</p>
+        <p><b>HTML Document Structure:</b> Every HTML5 document must have a specific structure to be valid. The DOCTYPE declaration is not an HTML tag; it is an "information" to the browser about what document type to expect.</p>
+        <div class="code-display">&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+    &lt;head&gt;
+        &lt;meta charset="UTF-8"&gt;
+        &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+        &lt;title&gt;Page Title&lt;/title&gt;
+    &lt;/head&gt;
+    &lt;body&gt;
+        &lt;h1&gt;My First Heading&lt;/h1&gt;
+        &lt;p&gt;My first paragraph.&lt;/p&gt;
+    &lt;/body&gt;
+&lt;/html&gt;</div>
+        <p><b>Basic Text Tags:</b> Headers from &lt;h1&gt; (most important) to &lt;h6&gt; (least important). Paragraphs are defined with &lt;p&gt;. Line breaks use &lt;br&gt; and horizontal rules use &lt;hr&gt;.</p>
+        <h3>MODULE 2: LISTS & TABLES</h3>
+        <p><b>Unordered Lists:</b> Uses &lt;ul&gt; and &lt;li&gt; for bulleted items. <b>Ordered Lists:</b> Uses &lt;ol&gt; and &lt;li&gt; for numbered items.</p>
+        <p><b>Tables:</b> Data is arranged in rows (&lt;tr&gt;), with headers (&lt;th&gt;) and data cells (&lt;td&gt;). The table border, cellpadding, and cellspacing attributes define the visual grid.</p>
+        <div class="code-display">&lt;table border="1"&gt;
+    &lt;tr&gt;
+        &lt;th&gt;Student Name&lt;/th&gt; &lt;th&gt;Grade&lt;/th&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+        &lt;td&gt;Avril&lt;/td&gt; &lt;td&gt;98&lt;/td&gt;
+    &lt;/tr&gt;
+&lt;/table&gt;</div>
+        <h3>MODULE 3: MEDIA & HYPERLINKS</h3>
+        <p><b>Images:</b> The &lt;img&gt; tag is empty, it contains attributes only. Attributes include src (source), alt (alternate text), width, and height.</p>
+        <h3>MODULE 4: HTML FORMS & INPUTS</h3>
+        <p><b>Forms:</b> Ang &lt;form&gt; tag ay ginagamit upang kumuha ng user input. Mahalaga ito para sa mga login pages, registration, at surveys.</p>
+        <p><b>Common Input Types:</b> 
+            <ul>
+                <li><b>Text:</b> Para sa pangalan (&lt;input type="text"&gt;)</li>
+                <li><b>Password:</b> Tinatago ang characters (&lt;input type="password"&gt;)</li>
+                <li><b>Radio:</b> Pagpili ng isa sa maraming options.</li>
+                <li><b>Checkbox:</b> Pagpili ng higit sa isang option.</li>
+                <li><b>Submit:</b> Button para i-send ang data.</li>
+            </ul></p>
+        <div class="code-display">&lt;form&gt;
+    &lt;label&gt;Username:&lt;/label&gt;&lt;br&gt;
+    &lt;input type="text" name="user"&gt;&lt;br&gt;
+    &lt;input type="submit" value="Login"&gt;
+&lt;/form&gt;</div>
+
+        <h3>MODULE 5: CASCADING STYLE SHEETS (CSS)</h3>
+        <p><b>What is CSS?</b> Ito ang ginagamit para sa design, layout, at kulay ng website. May tatlong paraan ng pag-apply nito:</p>
+        <ul>
+            <li><b>Inline:</b> Nilalagay sa loob mismo ng HTML tag (style="color:blue;").</li>
+            <li><b>Internal:</b> Nilalagay sa loob ng &lt;style&gt; tag sa &lt;head&gt; section.</li>
+            <li><b>External:</b> Gumagamit ng separate na .css file na naka-link sa HTML.</li>
+        </ul>
+        <p><b>CSS Syntax:</b> Binubuo ito ng <i>Selector</i> (ano ang babaguhin) at <i>Declaration Block</i> (anong pagbabago ang gagawin).</p>
+        <div class="code-display">body {
+    background-color: lightblue;
+}
+h1 {
+    color: white;
+    text-align: center;
+}</div>
+
+        <h3>MODULE 6: HYPERLINKS & NAVIGATION</h3>
+        <p><b>Hyperlinks:</b> Ang &lt;a&gt; (anchor) tag ay ginagamit para mag-link sa ibang webpage o website gamit ang <b>href</b> attribute.</p>
+        <p><b>Internal Links:</b> Nagli-link sa loob ng parehong website (e.g., index.html to about.html). <b>External Links:</b> Nagli-link sa labas na website (e.g., google.com).</p>
+        <div class="code-display">&lt;a href="https://www.google.com" target="_blank"&gt;Visit Google&lt;/a&gt;</div>
+        <p><i>Note: Ang target="_blank" ay ginagamit para magbukas ang link sa bagong tab.</i></p>
+        <h3>MODULE 7: HTML5 MULTIMEDIA</h3>
+        <p><b>Video and Audio:</b> Noong una, kailangan pa ng Flash, pero sa HTML5, mayroon nang built-in tags para dito.</p>
+        <p><b>Attributes:</b> Ginagamit ang <i>controls</i> para lumabas ang play/pause button, at <i>autoplay</i> o <i>loop</i> para sa kusa o paulit-ulit na pag-play.</p>
+        <div class="code-display">&lt;video width="320" height="240" controls&gt;
+    &lt;source src="movie.mp4" type="video/mp4"&gt;
+    Your browser does not support the video tag.
+&lt;/video&gt;
+
+&lt;audio controls&gt;
+    &lt;source src="music.mp3" type="audio/mpeg"&gt;
+&lt;/audio&gt;</div>
+
+        <h3>MODULE 8: SEMANTIC HTML & LAYOUT</h3>
+        <p><b>Semantic Elements:</b> Ito ay mga tags na malinaw na naglalarawan sa kanilang content hindi lang sa tao kundi pati sa browser at search engines (SEO).</p>
+        <ul>
+            <li><b>&lt;header&gt;</b> - Lalagyan ng logo at main title.</li>
+            <li><b>&lt;nav&gt;</b> - Para sa navigation links (menu).</li>
+            <li><b>&lt;section&gt;</b> - Para sa pag-grupo ng related content.</li>
+            <li><b>&lt;article&gt;</b> - Para sa mga independent content gaya ng blog posts.</li>
+            <li><b>&lt;footer&gt;</b> - Sa ibabang bahagi, madalas nandito ang copyright.</li>
+        </ul><h3>MODULE 9: HTML ENTITIES & SYMBOLS</h3>
+        <p><b>Entities:</b> Ginagamit ito para mag-display ng mga reserved characters (characters na ginagamit sa code) o mga symbols na wala sa keyboard.</p>
+        <table border="1" style="width:100%; border-collapse: collapse; text-align: center;">
+            <tr style="background-color: #f2f2f2;">
+                <th>Result</th>
+                <th>Entity Name</th>
+                <th>Description</th>
+            </tr>
+            <tr><td>&lt;</td><td>&amp;lt;</td><td>Less than symbol</td></tr>
+            <tr><td>&gt;</td><td>&amp;gt;</td><td>Greater than symbol</td></tr>
+            <tr><td>&amp;</td><td>&amp;amp;</td><td>Ampersand</td></tr>
+            <tr><td>&copy;</td><td>&amp;copy;</td><td>Copyright symbol</td></tr>
+            <tr><td>&nbsp;</td><td>&amp;nbsp;</td><td>Non-breaking space</td></tr>
+        </table>
+
+        <h3>MODULE 10: I-FRAMES (Inline Frames)</h3>
+        <p><b>What is an Iframe?</b> Ginagamit ang &lt;iframe&gt; para mag-display ng isang webpage sa loob ng isa pang webpage. Madalas itong gamitin sa pag-embed ng YouTube videos o Google Maps.</p>
+        <div class="code-display">&lt;iframe src="https://www.wikipedia.org" width="100%" height="300"&gt;
+&lt;/iframe&gt;</div>
+        <p><b>Hyperlinks:</b> The &lt;a&gt; (anchor) tag defines a link. The href attribute indicates the link's destination.</p>`;
+    } else if (item === "objectives") {
+        c.innerHTML = `<h1>LEARNING OBJECTIVES</h1><hr>
+        <p>By the end of this semester, the students of Santo Domingo Integrated High School are expected to:</p>
+        <p><b>1. Cognitive Domain (Knowledge):</b></p>
+        <ul>
+            <li>Distinguish between various HTML tags, elements, and attributes.</li>
+            <li>Analyze the hierarchy of a well-structured HTML document.</li>
+            <li>Understand the integration of media and interactive forms in web development.</li>
+        </ul>
+        <p><b>2. Psychomotor Domain (Skills):</b></p>
+        <ul>
+            <li>Construct functional web pages using hand-coded HTML5.</li>
+            <li>Debug and troubleshoot syntax errors in code effectively.</li>
+            <li>Optimize web assets like images and links for better performance.</li>
+        </ul>
+        <p><b>3. Affective Domain (Values):</b></p>
+        <ul>
+            <li>Display digital citizenship and ethical use of online resources.</li>
+            <li>Practice precision and attention to detail in technical writing.</li>
+            <li>Advocate for web accessibility and user-friendly design.</li>
+        </ul>`;
+    }else if (item === "legal") {
+        c.innerHTML = `<h1>LEGAL BASIS & STANDARDS</h1><hr>
+        <p>The implementation of this curriculum is grounded on the following legal frameworks:</p>
+        <p><b>DepEd Order No. 21, s. 2019:</b> Policy Guidelines on the K to 12 Basic Education Program, emphasizing the importance of Information and Communications Technology (ICT) literacy in the 21st century.</p>
+        <p><b>Republic Act No. 10175:</b> Cybercrime Prevention Act of 2012, which ensures that students are taught the legal and ethical boundaries of digital interaction and content creation.</p>
+        <p><b>TESDA Training Regulations:</b> Aligned with the Computer Systems Servicing (CSS) NC II standards, providing students with industry-recognized technical skills.</p>
+        <p><b>RA 8293 (Intellectual Property Code):</b> Teaching students to respect copyrights and proper attribution in web development.</p>`;
+    } else if (item === "references") {
+        c.innerHTML = `<h1>REFERENCES & ATTRIBUTIONS</h1><hr>
+        <p>This portal was developed using the following educational references:</p>
+        <ul>
+            <li><b>W3Schools Online Web Tutorials:</b> Primary source for HTML5 and CSS3 syntax documentation.</li>
+            <li><b>Mozilla Developer Network (MDN) Web Docs:</b> Technical resource for web standards and browser compatibility.</li>
+            <li><b>DepEd TLE Learner's Materials:</b> ICT strand modules for Grade 10 and Senior High School.</li>
+            <li><b>Codecademy Interactive:</b> Pedagogical approach for the Digital Games section.</li>
+        </ul>`;
+    }
+}// ==========================================
+// HOME, Q1, Q2 (FULL VERSION)
+// ==========================================
+function loadPage(page) {
+    const c = document.getElementById("content");
+    if (page === "home") {
+        c.innerHTML = `<h1>Activity 5 - Mission, Vision, and Core Values</h1><hr>
+        <h1 style="font-family:'Freestyle Script', cursive; font-size: 4rem; color: var(--secondary);">Mission</h1>
+        <p>To protect and promote the right of every Filipino to quality, equitable, culture-based, and complete basic education where: </p>
+        <ul>
+            <li>Students learn in a child-friendly, gender-sensitive, safe, and motivating environment.</li>
+            <li>Teachers facilitate learning and constantly nurture every learner.</li>
+            <li>Administrators and staff, as stewards of the institution, ensure an enabling and supportive environment for effective learning.</li>
+            <li>Family, community, and other stakeholders are actively engaged and share responsibility for developing life-long learners.</li>
+        </ul>
+        <h1 style="font-family:'Freestyle Script', cursive; font-size: 4rem; color: var(--secondary);">Vision</h1>
+        <p>We dream of Filipinos who passionately love their country and whose values and competencies enable them to realize their full potential and contribute meaningfully to building the nation. As a learner-centered public institution, the Department of Education continuously improves itself to better serve its stakeholders.</p>
+        <hr><h1>Core Values</h1>
+        <p style="font-size: 2.5rem; font-weight: 800; color: var(--accent); line-height: 1.2;">MAKA-DIYOS<br>MAKA-TAO<br>MAKA-KALIKASAN<br>MAKA-BANSA</p>`;
+    } else if (page === "q1") {
+        c.innerHTML = `<h1>First Quarter Portfolio</h1><p>Select a project to view it within this portal:</p>
+        <button class="link-btn" onclick="openPortfolio('http://127.0.0.1:10757/main/0/storage/emulated/0/avril/abril.html')">School Profile</button><br>
+        <button class="link-btn" onclick="openPortfolio('http://127.0.0.1:10757/main/0/storage/emulated/0/avril/digi.html')">Digital Arts</button><br>
+        <button class="link-btn" onclick="openPortfolio('http://127.0.0.1:10757/main/0/storage/emulated/0/avril/baret.html')">Performance Task 1</button><br>
+        <button class="link-btn" onclick="openPortfolio('http://127.0.0.1:10757/main/0/storage/emulated/0/avril/pt2.html')">Performance Task 2</button>`;
+    } else if (page === "q2") {
+        c.innerHTML = `<h1>Second Quarter Portfolio</h1><p>Select a project to view it within this portal:</p>
+        <button class="link-btn" onclick="openPortfolio('http://127.0.0.1:10757/main/0/storage/emulated/0/avril/Q2-A1.html')">Image Maps</button><br>
+        <button class="link-btn" onclick="openPortfolio('http://127.0.0.1:10757/main/0/storage/emulated/0/avril/document1.html')">E - Portfolio</button><br>
+        <button class="link-btn" onclick="openPortfolio('http://127.0.0.1:10757/main/0/storage/emulated/0/avril/earthquake.html')">List</button><br>
+        <button class="link-btn" onclick="openPortfolio('http://127.0.0.1:10757/main/0/storage/emulated/0/avril/table.html')">Table</button>`;
+    }
+}function openPortfolio(url) {
+    document.getElementById("content").innerHTML = `<h1>Portfolio Viewer</h1><button class="link-btn" style="width:150px; margin-bottom:10px;" onclick="loadPage('q1')">Back</button>
+    <iframe src="${url}"></iframe>`;
+}
+
+function loadAbout(name, url) {
+    document.getElementById("content").innerHTML = `<h1>Developer Profile</h1><hr><h2>${name}</h2><p>Student of SDIHS, specializing in Information and Communications Technology. This portal serves as a comprehensive E-portfolio for the Academic Year 2025-2026.</p>
+    <a href="${url}" target="_blank" class="link-btn">Visit Facebook Profile</a>`;
+}//==========================================
+// GAME 1: TAG MEMORY (5 ROUNDS)
+// ==========================================
+let memRound = 1;
+const allPairs = [
+    {o:"<html>", c:"</html>"}, {o:"<body>", c:"</body>"}, {o:"<p>", c:"</p>"}, {o:"<b>", c:"</b>"}, {o:"<i>", c:"</i>"},
+    {o:"<a>", c:"</a>"}, {o:"<h1>", c:"</h1>"}, {o:"<ul>", c:"</ul>"}, {o:"<li>", c:"</li>"}, {o:"<table>", c:"</table>"},
+    {o:"<tr>", c:"</tr>"}, {o:"<td>", c:"</td>"}, {o:"<form>", c:"</form>"}, {o:"<head>", c:"</head>"}, {o:"<div>", c:"</div>"}
+];
+
+function initMemoryGame() { memRound = 1; startMemoryRound(); }
+function startMemoryRound() {
+    const c = document.getElementById("content");
+    let count = 2 + memRound;
+    let selected = allPairs.slice(0, count);
+    let cards = [];
+    selected.forEach(p => cards.push({txt:p.o, pair:p.c}, {txt:p.c, pair:p.o}));
+    cards.sort(() => Math.random() - 0.5);
+    
+    let html = `<h1>Round ${memRound}/5: Tag Memory</h1><div class="game-screen"><div class="memory-grid">`;
+    cards.forEach((card, i) => html += `<div class="mem-card" id="mem-${i}" onclick="flipMem(${i}, '${card.txt}', '${card.pair}', ${cards.length})">?</div>`);
+    c.innerHTML = html + `</div></div>`;
+}
+let flipped = []; let matchedCount = 0;
+function flipMem(i, txt, pair, total) {
+    let el = document.getElementById(`mem-${i}`);
+    if (flipped.length < 2 && el.innerText === "?") {
+        el.innerText = txt; el.style.background = "var(--secondary)";
+        flipped.push({i, txt, pair});
+        if (flipped.length === 2) {
+            if (flipped[0].txt === flipped[1].pair || flipped[1].txt === flipped[0].pair) {
+                matchedCount += 2; flipped = [];
+                if (matchedCount === total) {
+                    alert("TAMA! Magaling.");
+                    if (memRound < 5) { memRound++; matchedCount=0; setTimeout(startMemoryRound, 1000); }
+                    else alert("Tag Memory Master!");
+                }
+            } else {
+                setTimeout(() => {
+                    flipped.forEach(f => { let card = document.getElementById(`mem-${f.i}`); card.innerText = "?"; card.style.background = "var(--primary)"; });
+                    flipped = [];
+                    alert("MALI! Subukan muli.");
+                }, 800);
+            }
+        }
+    }
+}// ==========================================
+// GAME 2: SYNTAX STRIKE (5 ROUNDS)
+// ==========================================
+let strikeRound = 1;
+const strikeData = [
+    {q: "Which is the correct way to write an image tag?", o: ["<img src='pic.jpg' />", "<img href='pic.jpg'>", "<image src='pic.jpg'>"], a: 0},
+    {q: "How do you make a link open in a new tab?", o: ["<a href='url' target='new'>", "<a href='url' target='_blank'>", "<a href='url' window='blank'>"], a: 1},
+    {q: "Which attribute is used to provide alternate text for images?", o: ["title", "desc", "alt"], a: 2},
+    {q: "What is the correct tag for a bulleted list?", o: ["<list>", "<ul>", "<ol>"], a: 1},
+    {q: "How do you correctly close a paragraph tag?", o: ["</p>", "<p/>", "<close p>"], a: 0}
+];
+function initStrikeGame() { strikeRound = 1; startStrike(); }
+function startStrike() {
+    const c = document.getElementById("content");
+    let d = strikeData[strikeRound-1];
+    c.innerHTML = `<h1>Round ${strikeRound}/5: Syntax Strike</h1><div class="game-screen"><h3>${d.q}</h3>
+    ${d.o.map((opt, i) => `<button class="link-btn" onclick="checkStrike(${i})">${opt.replace(/</g,'&lt;')}</button><br>`).join('')}</div>`;
+}
+function checkStrike(idx) {
+    if (idx === strikeData[strikeRound-1].a) {
+        alert("TAMA!");
+        if (strikeRound < 5) { strikeRound++; startStrike(); } else alert("Syntax Strike Champion!");
+    } else alert("MALI! Mali ang syntax na pinili mo.");
+}// ==========================================
+// GAME 3: WORD SCRAMBLE (5 ROUNDS)
+// ==========================================
+let scramRound = 1;
+const scramWords = [
+    {s: "INFORMATION", o: "NOIFTRAMNIO"}, {s:"BROWSER", o:"REWSROB"}, {s:"INTERNET", o:"RTEEINNT"}, {s:"WEBSITE", o:"EISBTEW"}, {s:"COMPUTER", o:"MUPORTEC"}
+];
+function initScrambleGame() { scramRound = 1; startScramble(); }
+function startScramble() {
+    const c = document.getElementById("content");
+    let w = scramWords[scramRound-1];
+    c.innerHTML = `<h1>Round ${scramRound}/5: ICT Word Scramble</h1><div class="game-screen"><h2>${w.o}</h2>
+    <input type="text" id="ans" style="padding:15px; width:250px; border-radius:10px; border:1px solid var(--primary);"><br>
+    <button class="link-btn" onclick="checkScramble('${w.s}')">Check Answer</button></div>`;
+}
+function checkScramble(correct) {
+    let user = document.getElementById("ans").value.toUpperCase();
+    if (user === correct) {
+        alert("TAMA! Mahusay.");
+        if (scramRound < 5) { scramRound++; startScramble(); } else alert("Word Scramble Master!");
+    } else alert("MALI! Hindi iyan ang tamang salita.");
+}
+
+// ==========================================
+// ASSESSMENTS (5 SETS, UNIQUE Qs)
+// ==========================================
+const allAssData = {
+    ass1: [
+        {q:"What is the purpose of the &lt;!DOCTYPE html&gt; declaration?", o:["To define the page title","To tell the browser the document type","To start the body section"], a:1},
+        {q:"Which element contains the metadata of the document?", o:["&lt;body&gt;","&lt;meta-data&gt;","&lt;head&gt;"], a:2},
+        {q:"Which tag is used for the largest heading?", o:["&lt;h6&gt;","&lt;h1&gt;","&lt;head&gt;"], a:1},
+        {q:"What does HTML stand for?", o:["High Text Markup Language","HyperText Markup Language","Hyperlink Markup Language"], a:1},
+        {q:"Which tag creates a line break?", o:["&lt;br&gt;","&lt;lb&gt;","&lt;break&gt;"], a:0}
+    ],
+    ass2: [
+        {q:"Which tag defines a table row?", o:["&lt;td&gt;","&lt;th&gt;","&lt;tr&gt;"], a:2},
+        {q:"What attribute is used to span a cell across multiple columns?", o:["colspan","rowspan","cellspan"], a:0},
+        {q:"Where should the &lt;th&gt; tag be used?", o:["In the table footer","In the table header","In every data cell"], a:1},
+        {q:"Which attribute adds space inside a table cell?", o:["cellspacing","border","cellpadding"], a:2},
+        {q:"How do you center a table?", o:["Using align='center'","Using <center-table>","Using <tr-center>"], a:0}
+    ],ass3: [
+        {q:"Which attribute is required for a form to send data?", o:["action","id","class"], a:0},
+        {q:"What input type is used for a password field?", o:["input type='hidden'","input type='secret'","input type='password'"], a:2},
+        {q:"Which tag is used for multi-line text input?", o:["&lt;input type='area'&gt;","&lt;textarea&gt;","&lt;textblock&gt;"], a:1},
+        {q:"The 'method' attribute in a form can be:", o:["GET or POST","SEND or RECEIVE","UP or DOWN"], a:0},
+        {q:"Which tag groups related elements in a form?", o:["&lt;group&gt;","&lt;fieldset&gt;","&lt;form-group&gt;"], a:1}
+    ],
+    ass4: [
+        {q:"Which property is used to change the background color in CSS?", o:["color","bgcolor","background-color"], a:2},
+        {q:"How do you select an element with the id 'header' in CSS?", o: [".header", "#header", "*header"], a:1},
+        {q:"Which HTML element is used to specify a footer for a document?", o: ["&lt;bottom&gt;", "&lt;section&gt;", "&lt;footer&gt;"], a:2},
+        {q:"In CSS, how do you make the text bold?", o: ["font-weight: bold;", "style: bold;", "text-decoration: bold;"], a:0},
+        {q:"Which tag is used to define an internal style sheet?", o: ["&lt;css&gt;", "&lt;style&gt;", "&lt;script&gt;"], a:1}
+    ],
+    ass5: [
+        {q:"Which of these is a semantic element?", o: ["&lt;div&gt;", "&lt;span&gt;", "&lt;article&gt;"], a:2},
+        {q:"What is the default display value of a &lt;div&gt; tag?", o: ["inline", "block", "inline-block"], a:1},
+        {q:"Which tag is used to embed a YouTube video on a page?", o: ["&lt;video&gt;", "&lt;embed&gt;", "&lt;iframe&gt;"], a:2},
+        {q:"What does the 'target' attribute in &lt;a&gt; tag do?", o: ["Specifies where to open the link", "Specifies the link color", "Specifies the link size"], a:0},
+        {q:"Which tag is used to emphasize text (italics)?", o: ["&lt;italic&gt;", "&lt;em&gt;", "&lt;strong&gt;"], a:1}
+    ]
+};
+
+function loadAssessment(id) {
+    const c = document.getElementById("content");
+    let qs = allAssData[id];
+    let html = `<h1>${id.toUpperCase()} - Challenge</h1><hr>`;
+    qs.forEach((q, i) => {
+        html += `<div class="q-box"><p><b>${q.q}</b></p>`;
+        q.o.forEach((opt, j) => {
+            html += `<input type="radio" name="q${i}" value="${j}"> ${opt}<br>`;
+        });
+        html += `</div>`;
+    });
+    html += `<button class="link-btn" onclick="checkAss('${id}')">Submit Assessment</button><div id="score"></div>`;
+    c.innerHTML = html;
+}
+
+function checkAss(id) {
+    let qs = allAssData[id]; let score = 0;
+    qs.forEach((q, i) => {
+        let picked = document.querySelector(`input[name="q${i}"]:checked`);
+        if (picked && parseInt(picked.value) === q.a) score++;
+    });
+    document.getElementById("score").innerHTML = `<h2>Your Final Score: ${score}/${qs.length}</h2>`;
+    alert("Assessment Submitted! Check your score below.");
+}
+</script>
+</body>
+</html>
